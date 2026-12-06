@@ -1,0 +1,12 @@
+{
+  "title": "为什么是Observables?",
+  "pages": [
+    "why_observables",
+    "the_observer_pattern",
+    "when_do_you_use_the_Observer_pattern",
+    "rxjava_observer_pattern_toolkit",
+    "observable",
+    "subject_observable_observer",
+    "summary2"
+  ]
+}

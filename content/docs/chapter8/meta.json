@@ -1,0 +1,12 @@
+{
+  "title": "与REST无缝结合-RxJava和Retrofit",
+  "pages": [
+    "rest_in_peace_rxjava_and_retrofit",
+    "the_project_goal",
+    "retrofit",
+    "app_structure",
+    "creating_activity_class",
+    "creating_recyclerview_adapter",
+    "summary8"
+  ]
+}

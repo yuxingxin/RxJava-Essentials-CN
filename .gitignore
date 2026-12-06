@@ -1,16 +1,29 @@
-# Node rules:
-## Grunt intermediate storage (http://gruntjs.com/creating-plugins#storing-task-files)
-.grunt
+# deps
+/node_modules
 
-## Dependency directory
-## Commenting this out is preferred by some people, see
-## https://docs.npmjs.com/misc/faq#should-i-check-my-node_modules-folder-into-git
-node_modules
+# generated content
+.source
 
-# Book build output
-_book
+# test & build
+/coverage
+/.next/
+/out/
+/build
+*.tsbuildinfo
 
-# eBook build output
-*.epub
-*.mobi
-*.pdf
+# misc
+.DS_Store
+*.pem
+/.pnp
+.pnp.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# others
+.env*.local
+.vercel
+next-env.d.ts
+# fumadocs & cloudflare
+.source/
+.wrangler/
