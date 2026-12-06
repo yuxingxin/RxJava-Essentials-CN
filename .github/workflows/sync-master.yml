@@ -1,0 +1,48 @@
+name: Sync Markdown Content to master
+
+on:
+  push:
+    branches:
+      - fumadocs
+    paths:
+      - 'content/docs/**'
+      - 'public/images/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-master-rxjava
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fumadocs branch
+        uses: actions/checkout@v4
+        with:
+          path: src-fumadocs
+
+      - name: Checkout master branch
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          path: target-master
+
+      - name: Sync chapters, images, and SUMMARY.md to master
+        run: python3 src-fumadocs/.github/scripts/sync-master.py src-fumadocs target-master
+
+      - name: Commit and push master
+        working-directory: target-master
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to sync to master."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "docs: sync markdown content from fumadocs"
+          git push origin master

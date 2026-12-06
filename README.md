@@ -165,4 +165,12 @@ git commit -m "docs: update content"
 git push origin fumadocs
 ```
 
-> 若希望 `master` 分支上的原版 Markdown 电子书也保持同步，可按需同步修改 `master` 下对应章节文件。
+### 3. GitHub Actions 自动部署与同步 `master`
+
+仓库已内置两套 GitHub Actions 工作流（位于 `.github/workflows/`）：
+
+- **`.github/workflows/deploy.yml`**：向 `fumadocs` 分支推送代码时，自动执行 `pnpm run types:check && pnpm build` 并通过 `wrangler deploy` 部署至 Cloudflare Workers。
+  - **前置配置**：需在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中添加两个 Secrets：
+    - `CLOUDFLARE_API_TOKEN`（拥有 Workers 编辑及对应 Zone DNS/路由权限的 API Token）
+    - `CLOUDFLARE_ACCOUNT_ID`（你的 Cloudflare Account ID）
+- **`.github/workflows/sync-master.yml`**：当 `fumadocs` 分支下的 `content/docs/**` 或 `public/images/**` 有更新时，自动通过 `.github/scripts/sync-master.py` 将章节 Markdown、图片及 `SUMMARY.md` 同步提交到 `master` 分支（使用仓库内置 `GITHUB_TOKEN`，无需额外 Secret）。
